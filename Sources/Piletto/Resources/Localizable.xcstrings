@@ -1,0 +1,258 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "app_name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Piletto" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Piletto" } }
+      }
+    },
+    "choose_language" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose a language" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Выберите язык" } }
+      }
+    },
+    "sample" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sample" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Пипетка" } }
+      }
+    },
+    "sampling" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sampling…" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Забор цвета…" } }
+      }
+    },
+    "copied" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copied" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Скопировано" } }
+      }
+    },
+    "default_palette" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Untitled" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Без названия" } }
+      }
+    },
+    "new_palette" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New Palette" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Новая палитра" } }
+      }
+    },
+    "palette_name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Palette Name" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Название палитры" } }
+      }
+    },
+    "create" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Create" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Создать" } }
+      }
+    },
+    "cancel" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Отмена" } }
+      }
+    },
+    "empty_swatches_title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No swatches yet" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Пока нет образцов" } }
+      }
+    },
+    "empty_swatches_body" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sample a color, then add it here." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Возьмите цвет пипеткой и добавьте сюда." } }
+      }
+    },
+    "rename" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Rename" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Переименовать" } }
+      }
+    },
+    "delete" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Удалить" } }
+      }
+    },
+    "delete_palette_title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete “%@”?" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Удалить «%@»?" } }
+      }
+    },
+    "delete_palette_body" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld swatches will be removed." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Будет удалено %lld образцов." } }
+      }
+    },
+    "delete_palette" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete Palette" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Удалить палитру" } }
+      }
+    },
+    "keep_palette" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep Palette" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Оставить" } }
+      }
+    },
+    "swatch_name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Swatch Name" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Название образца" } }
+      }
+    },
+    "save" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Сохранить" } }
+      }
+    },
+    "settings" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Настройки" } }
+      }
+    },
+    "keyboard_shortcut" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keyboard Shortcut" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Сочетание клавиш" } }
+      }
+    },
+    "keyboard_shortcut_help" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Samples a color from anywhere on screen." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Берёт цвет с любой точки экрана." } }
+      }
+    },
+    "default_copy_format" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Default Copy Format" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Формат копирования" } }
+      }
+    },
+    "open_at_login" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open at Login" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Открывать при входе" } }
+      }
+    },
+    "open_at_login_help" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start Piletto automatically when you log in." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Запускать Piletto автоматически при входе в систему." } }
+      }
+    },
+    "language" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Language" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Язык" } }
+      }
+    },
+    "quit" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Quit Piletto" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Завершить Piletto" } }
+      }
+    },
+    "format_hex" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "HEX" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "HEX" } }
+      }
+    },
+    "format_rgb" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "RGB" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "RGB" } }
+      }
+    },
+    "format_hsb" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "HSB" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "HSB" } }
+      }
+    },
+    "format_hsl" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "HSL" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "HSL" } }
+      }
+    },
+    "format_cmyk" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CMYK" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "CMYK" } }
+      }
+    },
+    "format_lab" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "LAB" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "LAB" } }
+      }
+    },
+    "copy_hex" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copy HEX" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Копировать HEX" } }
+      }
+    },
+    "copy_rgb" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copy RGB" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Копировать RGB" } }
+      }
+    },
+    "copy_hsb" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copy HSB" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Копировать HSB" } }
+      }
+    },
+    "copy_hsl" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copy HSL" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Копировать HSL" } }
+      }
+    },
+    "copy_cmyk" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copy CMYK" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Копировать CMYK" } }
+      }
+    },
+    "copy_lab" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copy LAB" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Копировать LAB" } }
+      }
+    },
+    "palettes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Palettes" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Палитры" } }
+      }
+    },
+    "codes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Codes" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Коды" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

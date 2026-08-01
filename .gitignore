@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+*.xcodeproj
+xcuserdata/
+.DS_Store
+*.app
+.deps-check/
+Resources/Icons/_*.png
+Resources/Icons/*.iconset/
