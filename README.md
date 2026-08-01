@@ -11,6 +11,9 @@ A native macOS color library — eyedropper, palettes, and codes in one quiet wo
 [![Swift](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org)
 [![Download](https://img.shields.io/badge/Download-DMG-brightgreen?style=flat-square)](https://github.com/timurverevkin/Piletto/releases/download/Release/Piletto-1.0.0.dmg)
 
+**As featured on**
+
+[![Awesome Swift macOS Apps](https://img.shields.io/github/stars/jaywcjlove/awesome-swift-macos-apps?style=flat-square&logo=github&label=awesome-swift-macos-apps&color=f0a500)](https://github.com/jaywcjlove/awesome-swift-macos-apps)
 </div>
 
 <p align="center">
