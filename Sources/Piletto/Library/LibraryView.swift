@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct LibraryView: View {
     @Bindable var appState: AppState
@@ -12,6 +13,7 @@ struct LibraryView: View {
     @State private var renamePaletteText = ""
     @State private var paletteToRename: PaletteRecord?
     @State private var colorPendingDelete: SwatchRecord?
+    @State private var isDropTargeted = false
 
     private var colors: [SwatchRecord] { appState.visibleColors }
 
@@ -39,6 +41,13 @@ struct LibraryView: View {
                 }
                 .disabled(appState.isSampling)
                 .help(L10n.t("sample", language: language))
+
+                Button {
+                    appState.openColorPanel()
+                } label: {
+                    Label(L10n.t("color_panel", language: language), systemImage: "paintpalette")
+                }
+                .help(L10n.t("color_panel", language: language))
 
                 Button {
                     appState.showAssociationSheet = true
@@ -71,6 +80,15 @@ struct LibraryView: View {
         }
         .sheet(isPresented: $appState.showAssociationSheet) {
             AssociationPaletteSheet(appState: appState)
+        }
+        .sheet(isPresented: $appState.showImagePaletteSheet, onDismiss: {
+            appState.pendingImageForPalette = nil
+            appState.pendingImageName = nil
+        }) {
+            ImagePaletteSheet(appState: appState)
+        }
+        .onPasteCommand(of: Self.pasteTypes) { providers in
+            handlePaste(providers)
         }
         .alert(L10n.t("new_palette", language: language), isPresented: $appState.showNewPaletteAlert) {
             TextField(L10n.t("palette_name", language: language), text: $appState.newPaletteName)
@@ -185,6 +203,9 @@ struct LibraryView: View {
                             appState.newPaletteName = ""
                             appState.showNewPaletteAlert = true
                         }
+                        Button(L10n.t("image_palette_choose", language: language)) {
+                            appState.chooseImageForPalette()
+                        }
                         Button(L10n.t("association_title", language: language)) {
                             appState.showAssociationSheet = true
                         }
@@ -291,6 +312,10 @@ struct LibraryView: View {
         }
         .buttonStyle(.plain)
         .contextMenu {
+            Button(L10n.t("image_palette_add_from", language: language)) {
+                appState.filter = .palette(palette.id)
+                appState.chooseImageForPalette()
+            }
             Button(L10n.t("rename", language: language)) {
                 renamePaletteText = palette.name
                 paletteToRename = palette
@@ -316,6 +341,10 @@ struct LibraryView: View {
             header
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
+                .padding(.bottom, 12)
+
+            imageImportStrip
+                .padding(.horizontal, 20)
                 .padding(.bottom, 14)
 
             if colors.isEmpty {
@@ -344,7 +373,18 @@ struct LibraryView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(nsColor: .windowBackgroundColor))
+        .overlay {
+            if isDropTargeted {
+                dropTargetOverlay
+            }
+        }
+        .onDrop(
+            of: Self.dropTypes,
+            isTargeted: $isDropTargeted,
+            perform: handleDrop
+        )
         .overlay(alignment: .leading) {
             Rectangle()
                 .fill(Color.primary.opacity(0.06))
@@ -355,6 +395,69 @@ struct LibraryView: View {
                 .fill(Color.primary.opacity(0.06))
                 .frame(width: 1)
         }
+    }
+
+    private var imageImportStrip: some View {
+        HStack(alignment: .center, spacing: 14) {
+            Image(systemName: "photo.on.rectangle.angled")
+                .font(.system(size: 20, weight: .medium))
+                .foregroundStyle(.secondary)
+                .frame(width: 28)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L10n.t("image_palette_strip_title", language: language))
+                    .font(.subheadline.weight(.semibold))
+                Text(L10n.t("image_palette_strip_body", language: language))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 8)
+
+            Button(L10n.t("image_palette_choose_short", language: language)) {
+                appState.chooseImageForPalette()
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background(Color.primary.opacity(0.04))
+        .clipShape(.rect(cornerRadius: PilettoTheme.radius, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: PilettoTheme.radius, style: .continuous)
+                .strokeBorder(
+                    isDropTargeted ? Color.accentColor.opacity(0.55) : Color.primary.opacity(0.06),
+                    style: StrokeStyle(lineWidth: isDropTargeted ? 1.5 : 1, dash: isDropTargeted ? [] : [5, 4])
+                )
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(L10n.t("image_palette_strip_title", language: language))
+        .accessibilityHint(L10n.t("image_palette_strip_body", language: language))
+    }
+
+    private var dropTargetOverlay: some View {
+        RoundedRectangle(cornerRadius: PilettoTheme.radius, style: .continuous)
+            .fill(Color.accentColor.opacity(0.08))
+            .overlay {
+                RoundedRectangle(cornerRadius: PilettoTheme.radius, style: .continuous)
+                    .strokeBorder(Color.accentColor, lineWidth: 2)
+            }
+            .overlay {
+                VStack(spacing: 10) {
+                    Image(systemName: "photo.badge.plus")
+                        .font(.system(size: 28, weight: .medium))
+                        .foregroundStyle(Color.accentColor)
+                    Text(L10n.t("image_palette_drop_hint", language: language))
+                        .font(.callout.weight(.semibold))
+                        .foregroundStyle(.primary)
+                }
+                .padding(24)
+                .background(.regularMaterial, in: .rect(cornerRadius: 14, style: .continuous))
+            }
+            .padding(8)
+            .allowsHitTesting(false)
     }
 
     private var header: some View {
@@ -403,32 +506,167 @@ struct LibraryView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: 14) {
-            Image(systemName: "eyedropper.halffull")
-                .font(.system(size: 28, weight: .medium))
-                .foregroundStyle(.tertiary)
-                .symbolRenderingMode(.monochrome)
+        VStack(spacing: 18) {
+            VStack(spacing: 14) {
+                Image(systemName: "paintpalette")
+                    .font(.system(size: 28, weight: .medium))
+                    .foregroundStyle(.tertiary)
+                    .symbolRenderingMode(.monochrome)
 
-            Text(L10n.t("empty_swatches_title", language: language))
-                .font(.title3.weight(.semibold))
+                Text(L10n.t("empty_swatches_title", language: language))
+                    .font(.title3.weight(.semibold))
 
-            Text(L10n.t("empty_swatches_body", language: language))
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+                Text(L10n.t("empty_swatches_body", language: language))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
 
-            Button {
-                Task { await appState.sampleAndStore() }
-            } label: {
-                Label(L10n.t("sample", language: language), systemImage: "eyedropper.halffull")
-                    .padding(.horizontal, 4)
+                HStack(spacing: 10) {
+                    Button {
+                        Task { await appState.sampleAndStore() }
+                    } label: {
+                        Label(L10n.t("sample", language: language), systemImage: "eyedropper.halffull")
+                            .padding(.horizontal, 4)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .clipShape(.capsule)
+
+                    Button {
+                        appState.openColorPanel()
+                    } label: {
+                        Label(L10n.t("color_panel", language: language), systemImage: "paintpalette")
+                            .padding(.horizontal, 4)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .clipShape(.capsule)
+                }
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .clipShape(.capsule)
+
+            Text(L10n.t("drag_to_add", language: language))
+                .font(.caption)
+                .foregroundStyle(.tertiary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(32)
+    }
+
+    private static let pasteboardImageTypes: [UTType] = [
+        .image, .png, .jpeg, .tiff, .gif, .webP, .heic, .bmp
+    ]
+
+    private static let pasteTypes: [UTType] = {
+        var types = pasteboardImageTypes
+        if let color = UTType(NSPasteboard.PasteboardType.color.rawValue) {
+            types.append(color)
+        }
+        return types
+    }()
+
+    private static let dropTypes: [UTType] = {
+        var types: [UTType] = [.image, .png, .jpeg, .tiff, .gif, .webP, .heic, .bmp, .fileURL]
+        if let color = UTType(NSPasteboard.PasteboardType.color.rawValue) {
+            types.insert(color, at: 0)
+        }
+        return types
+    }()
+
+    private func handleDrop(_ providers: [NSItemProvider]) -> Bool {
+        if handleColorProvider(providers) { return true }
+
+        if let provider = providers.first(where: isImageProvider) {
+            return loadDroppedImage(from: provider)
+        }
+
+        return false
+    }
+
+    private func handlePaste(_ providers: [NSItemProvider]) {
+        if handleColorProvider(providers) { return }
+
+        if let provider = providers.first(where: isImageProvider),
+           loadDroppedImage(
+            from: provider,
+            fallbackName: L10n.t("image_palette_clipboard_name", language: language)
+           ) {
+            return
+        }
+
+        _ = appState.pasteFromClipboard()
+    }
+
+    @discardableResult
+    private func handleColorProvider(_ providers: [NSItemProvider]) -> Bool {
+        let colorType = NSPasteboard.PasteboardType.color.rawValue
+        guard let provider = providers.first(where: { $0.hasItemConformingToTypeIdentifier(colorType) })
+        else { return false }
+
+        provider.loadDataRepresentation(forTypeIdentifier: colorType) { data, _ in
+            guard let data,
+                  let color = try? NSKeyedUnarchiver.unarchivedObject(ofClass: NSColor.self, from: data)
+            else { return }
+            Task { @MainActor in
+                appState.storeColor(from: color, source: "drop")
+            }
+        }
+        return true
+    }
+
+    private func isImageProvider(_ provider: NSItemProvider) -> Bool {
+        if provider.canLoadObject(ofClass: NSImage.self) { return true }
+        if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) { return true }
+        return Self.pasteboardImageTypes.contains { provider.hasItemConformingToTypeIdentifier($0.identifier) }
+    }
+
+    @discardableResult
+    private func loadDroppedImage(
+        from provider: NSItemProvider,
+        fallbackName: String? = nil
+    ) -> Bool {
+        if provider.canLoadObject(ofClass: NSImage.self) {
+            provider.loadObject(ofClass: NSImage.self) { object, _ in
+                guard let image = object as? NSImage, image.isValid else { return }
+                Task { @MainActor in
+                    appState.openImagePalette(from: image, name: fallbackName)
+                }
+            }
+            return true
+        }
+
+        for type in Self.pasteboardImageTypes where provider.hasItemConformingToTypeIdentifier(type.identifier) {
+            provider.loadDataRepresentation(forTypeIdentifier: type.identifier) { data, _ in
+                guard let data, let image = NSImage(data: data), image.isValid else { return }
+                Task { @MainActor in
+                    appState.openImagePalette(from: image, name: fallbackName)
+                }
+            }
+            return true
+        }
+
+        if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
+            provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier, options: nil) { item, _ in
+                let url: URL? = {
+                    if let url = item as? URL { return url }
+                    if let data = item as? Data {
+                        return URL(dataRepresentation: data, relativeTo: nil)
+                    }
+                    return nil
+                }()
+                guard let url else { return }
+                let type = UTType(filenameExtension: url.pathExtension)
+                guard type?.conforms(to: .image) == true,
+                      let image = NSImage(contentsOf: url),
+                      image.isValid else { return }
+                let name = url.deletingPathExtension().lastPathComponent
+                Task { @MainActor in
+                    appState.openImagePalette(from: image, name: name)
+                }
+            }
+            return true
+        }
+
+        return false
     }
 
     private func relativeUpdate(_ date: Date) -> String {

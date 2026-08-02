@@ -49,6 +49,8 @@ enum L10n {
     private static let table: [String: [AppLanguage: String]] = [
         "sample": [.english: "Sample", .russian: "Пипетка"],
         "sampling": [.english: "Sampling…", .russian: "Забор цвета…"],
+        "color_panel": [.english: "Color Panel", .russian: "Панель цветов"],
+        "add_color": [.english: "Add Color", .russian: "Добавить цвет"],
         "last_sampled": [.english: "Last sampled", .russian: "Последний цвет"],
         "copied": [.english: "Copied", .russian: "Скопировано"],
         "default_palette": [.english: "Main", .russian: "Основная"],
@@ -58,8 +60,8 @@ enum L10n {
         "cancel": [.english: "Cancel", .russian: "Отмена"],
         "empty_swatches_title": [.english: "No swatches yet", .russian: "Пока нет образцов"],
         "empty_swatches_body": [
-            .english: "Sample a color, then add it here.",
-            .russian: "Возьмите цвет пипеткой и добавьте сюда."
+            .english: "Sample a color or pick one in the color panel.",
+            .russian: "Возьмите цвет пипеткой или выберите в панели цветов."
         ],
         "rename": [.english: "Rename", .russian: "Переименовать"],
         "delete": [.english: "Delete", .russian: "Удалить"],
@@ -120,8 +122,8 @@ enum L10n {
         "recent": [.english: "Recent", .russian: "Недавние"],
         "search_colors": [.english: "Search colors", .russian: "Поиск цветов"],
         "drag_to_add": [
-            .english: "Drag a color here to add",
-            .russian: "Перетащите цвет сюда, чтобы добавить"
+            .english: "Drag or paste a color or image",
+            .russian: "Перетащите или вставьте цвет или изображение"
         ],
         "working_palette": [.english: "Working palette", .russian: "Рабочая палитра"],
         "updated_prefix": [.english: "Updated", .russian: "Изменено"],
@@ -131,6 +133,7 @@ enum L10n {
         "notes_placeholder": [.english: "Add a note", .russian: "Добавить заметку"],
         "palette": [.english: "Palette", .russian: "Палитра"],
         "source_eyedropper": [.english: "Eyedropper", .russian: "Пипетка"],
+        "source_color_panel": [.english: "Color Panel", .russian: "Панель цветов"],
         "today_at": [.english: "Today, %@", .russian: "Сегодня, %@"],
         "stats_summary": [
             .english: "%lld palettes · %lld colors",
@@ -207,7 +210,87 @@ enum L10n {
             .english: "The model didn’t return a usable palette. Try again.",
             .russian: "Модель не вернула понятную палитру. Попробуйте ещё раз."
         ],
-        "source_association": [.english: "Association", .russian: "Ассоциация"]
+        "source_association": [.english: "Association", .russian: "Ассоциация"],
+        "source_image": [.english: "Image", .russian: "Изображение"],
+        "image_palette_title": [.english: "From Image", .russian: "Из изображения"],
+        "image_palette_subtitle": [
+            .english: "Extract a palette from a photo or illustration.",
+            .russian: "Соберите палитру из фото или иллюстрации."
+        ],
+        "image_palette_extracting": [
+            .english: "Extracting colors…",
+            .russian: "Извлекаю цвета…"
+        ],
+        "image_palette_save": [.english: "Save Palette", .russian: "Сохранить палитру"],
+        "image_palette_add": [.english: "Add Colors", .russian: "Добавить цвета"],
+        "image_palette_destination": [
+            .english: "Where to save",
+            .russian: "Куда сохранить"
+        ],
+        "image_palette_new": [
+            .english: "New palette",
+            .russian: "Новая палитра"
+        ],
+        "image_palette_new_help": [
+            .english: "Create a palette named after the image",
+            .russian: "Создать палитру с именем изображения"
+        ],
+        "image_palette_add_to": [
+            .english: "Add to “%@”",
+            .russian: "Добавить в «%@»"
+        ],
+        "image_palette_add_to_count": [
+            .english: "%lld colors now",
+            .russian: "Сейчас %lld цветов"
+        ],
+        "image_palette_strip_title": [
+            .english: "Colors from an image",
+            .russian: "Цвета из изображения"
+        ],
+        "image_palette_strip_body": [
+            .english: "Drop, paste, or choose a photo — separate from sampling.",
+            .russian: "Перетащите, вставьте или выберите фото — отдельно от пипетки."
+        ],
+        "image_palette_drop_hint": [
+            .english: "Drop to extract colors",
+            .russian: "Отпустите, чтобы извлечь цвета"
+        ],
+        "image_palette_choose": [
+            .english: "From Image…",
+            .russian: "Из изображения…"
+        ],
+        "image_palette_choose_short": [
+            .english: "Choose Image…",
+            .russian: "Выбрать…"
+        ],
+        "image_palette_add_from": [
+            .english: "Add Colors from Image…",
+            .russian: "Добавить цвета из изображения…"
+        ],
+        "image_palette_paste": [
+            .english: "Paste Image",
+            .russian: "Вставить изображение"
+        ],
+        "image_palette_clipboard_name": [
+            .english: "Clipboard",
+            .russian: "Буфер обмена"
+        ],
+        "image_palette_choose_message": [
+            .english: "Choose an image to extract colors from.",
+            .russian: "Выберите изображение, чтобы извлечь цвета."
+        ],
+        "image_palette_error_unreadable": [
+            .english: "Couldn’t read that image.",
+            .russian: "Не удалось прочитать изображение."
+        ],
+        "image_palette_error_empty": [
+            .english: "No colors found in that image.",
+            .russian: "В изображении не нашлось цветов."
+        ],
+        "image_palette_error_cancelled": [
+            .english: "Cancelled.",
+            .russian: "Отменено."
+        ]
     ]
 }
 

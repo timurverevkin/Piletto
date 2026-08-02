@@ -207,6 +207,10 @@ struct LibraryInspectorView: View {
         switch source {
         case "association":
             L10n.t("source_association", language: language)
+        case "image":
+            L10n.t("source_image", language: language)
+        case "colorPanel", "drop":
+            L10n.t("source_color_panel", language: language)
         default:
             L10n.t("source_eyedropper", language: language)
         }

@@ -8,12 +8,13 @@ cd "$ROOT"
 CONFIGURATION="${1:-release}"
 APP_NAME="Piletto"
 VOL_NAME="Piletto"
+VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$ROOT/Resources/Info.plist" 2>/dev/null || echo "1.0.0")"
 BUILD_DIR="$ROOT/.build"
 APP_DIR="$BUILD_DIR/${APP_NAME}.app"
 DMG_DIR="$BUILD_DIR/dmg"
 STAGE="$DMG_DIR/stage"
 RW_DMG="$DMG_DIR/${APP_NAME}-rw.dmg"
-FINAL_DMG="$BUILD_DIR/${APP_NAME}.dmg"
+FINAL_DMG="$BUILD_DIR/${APP_NAME}-${VERSION}.dmg"
 BG_SRC="$ROOT/Resources/DMG/background.png"
 BG_PNG="$DMG_DIR/background.png"
 ICONS="$ROOT/Resources/Icons"
@@ -21,14 +22,14 @@ APP_ICNS="$ICONS/AppIcon.icns"
 CLEAR_ICNS="$ICONS/ClearApps.icns"
 
 # Matches Resources/DMG/background.png (800×500)
-# Applications must sit inside the dashed frame on the artwork
+# Applications sits in the dashed frame on the right
 WINDOW_W=800
 WINDOW_H=500
-ICON_SIZE=128
-APP_ICON_X=140
-APP_ICON_Y=295
-APPS_ICON_X=660
-APPS_ICON_Y=285
+ICON_SIZE=168
+APP_ICON_X=155
+APP_ICON_Y=270
+APPS_ICON_X=640
+APPS_ICON_Y=270
 
 echo "-> Preparing icons…"
 chmod +x "$ROOT/Scripts/prepare-icons.sh"
@@ -58,8 +59,12 @@ echo "-> Staging volume contents…"
 rm -rf "$STAGE" "$RW_DMG" "$FINAL_DMG"
 mkdir -p "$STAGE/.background"
 cp -R "$APP_DIR" "$STAGE/${APP_NAME}.app"
+ln -s /Applications "$STAGE/Applications"
 cp "$BG_PNG" "$STAGE/.background/background.png"
-swift "$ROOT/Scripts/set-icon.swift" "$STAGE/${APP_NAME}.app" "$APP_ICNS"
+# Do not set-icon on the .app — Finder custom icons leave resource forks
+# that codesign (Hardened Runtime) rejects. Dock icon comes from AppIcon.icns.
+chmod +x "$ROOT/Scripts/sign-app.sh"
+"$ROOT/Scripts/sign-app.sh" "$STAGE/${APP_NAME}.app"
 
 echo "-> Creating read-write DMG…"
 # Leave headroom for Finder alias + DS_Store
@@ -88,22 +93,11 @@ trap cleanup EXIT
 
 mkdir -p "$MOUNT_DIR/.background"
 cp "$BG_PNG" "$MOUNT_DIR/.background/background.png"
-swift "$ROOT/Scripts/set-icon.swift" "$MOUNT_DIR/${APP_NAME}.app" "$APP_ICNS"
 
-# Finder alias supports custom icons better than a raw symlink
+# Symlink to /Applications — Finder aliases with a transparent custom icon
+# often refuse drops ("nothing happens"). Symlink is the reliable install target.
 rm -f "$MOUNT_DIR/Applications" "$MOUNT_DIR/Applications " "$MOUNT_DIR/ "
-osascript <<EOF
-tell application "Finder"
-  set vol to disk "$VOL_NAME"
-  if exists item "Applications" of vol then
-    delete item "Applications" of vol
-  end if
-  make new alias file at vol to POSIX file "/Applications" with properties {name:"Applications"}
-end tell
-EOF
-
-# Apply fully transparent icon so the dashed frame on the artwork shows through
-swift "$ROOT/Scripts/set-icon.swift" "$MOUNT_DIR/Applications" "$CLEAR_ICNS"
+ln -s /Applications "$MOUNT_DIR/Applications"
 
 osascript <<EOF
 tell application "Finder"
@@ -144,9 +138,20 @@ if ! hdiutil convert "$RW_DMG" -format ULMO -o "$FINAL_DMG" -ov >/dev/null 2>&1;
 fi
 rm -f "$RW_DMG"
 
+# Sign the disk image itself (ad-hoc or Developer ID if set)
 if command -v codesign >/dev/null 2>&1; then
-  codesign --force --sign - "$FINAL_DMG" 2>/dev/null || true
+  DMG_ID="${CODESIGN_IDENTITY:-}"
+  if [[ -z "$DMG_ID" ]]; then
+    DMG_ID="$(security find-identity -v -p codesigning 2>/dev/null \
+      | awk -F'"' '/Developer ID Application/ { print $2; exit }')"
+  fi
+  if [[ -n "${DMG_ID:-}" ]]; then
+    codesign --force --sign "$DMG_ID" "$FINAL_DMG" 2>/dev/null || true
+  else
+    codesign --force --sign - "$FINAL_DMG" 2>/dev/null || true
+  fi
 fi
+xattr -cr "$FINAL_DMG" 2>/dev/null || true
 
 echo "Built $FINAL_DMG"
 echo "  open $FINAL_DMG"

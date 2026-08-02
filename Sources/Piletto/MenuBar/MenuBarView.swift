@@ -14,7 +14,10 @@ struct MenuBarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sampleButton
+            VStack(spacing: 8) {
+                sampleButton
+                colorPanelButton
+            }
 
             if appState.isSampling {
                 Text(L10n.t("sampling", language: language))
@@ -65,6 +68,24 @@ struct MenuBarView: View {
         .controlSize(.large)
         .disabled(appState.isSampling)
         .accessibilityLabel(L10n.t("sample", language: language))
+    }
+
+    private var colorPanelButton: some View {
+        Button {
+            appState.openColorPanel()
+        } label: {
+            Label {
+                Text(L10n.t("color_panel", language: language))
+            } icon: {
+                Image(systemName: "paintpalette")
+                    .symbolRenderingMode(.monochrome)
+                    .fontWeight(.medium)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.large)
+        .accessibilityLabel(L10n.t("color_panel", language: language))
     }
 
     private func lastSampledBlock(_ item: SwatchRecord) -> some View {

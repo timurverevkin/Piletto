@@ -9,7 +9,7 @@ A native macOS color library — eyedropper, palettes, and codes in one quiet wo
 
 [![macOS](https://img.shields.io/badge/macOS-14%2B-000000?style=flat-square&logo=apple&logoColor=white)](Package.swift)
 [![Swift](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org)
-[![Download](https://img.shields.io/badge/Download-DMG-brightgreen?style=flat-square)](https://github.com/timurverevkin/Piletto/releases/download/Release/Piletto-1.0.0.dmg)
+[![Download](https://img.shields.io/badge/Download-DMG-brightgreen?style=flat-square)](https://github.com/timurverevkin/Piletto/releases/download/Release/Piletto-1.0.1.dmg)
 
 **As featured on**
 
@@ -55,20 +55,20 @@ Dock library window, menu bar sample agent, Open at Login, English / Русск�
 
 ### Install
 
-Build a release app (and optional DMG) from this repo:
+Download the latest `.dmg` from [Releases](https://github.com/timurverevkin/Piletto/releases) (macOS 14+).
+
+1. Open the DMG and drag **Piletto** into Applications  
+2. First launch: right-click → **Open** (once, if Gatekeeper asks)  
+3. Choose English or Русский  
+
+Library lives under your Documents Piletto folder — yours, offline.
+
+Build from this repo:
 
 ```bash
 ./Scripts/build.sh          # → .build/Piletto.app
-open .build/Piletto.app
-
-./Scripts/make-dmg.sh       # → .build/Piletto.dmg
+./Scripts/make-dmg.sh       # → .build/Piletto-1.0.1.dmg
 ```
-
-Requirements: **macOS 14+**, Swift 6 / Xcode command-line tools.
-
-1. Open the app (or drag from the DMG into Applications)
-2. First launch: choose English or Русский
-3. Library folder is created under Documents — yours, offline
 
 ---
 

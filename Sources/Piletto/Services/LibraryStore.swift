@@ -182,8 +182,17 @@ final class LibraryStore {
     }
 
     @discardableResult
-    func createPalette(from draft: AssociationPaletteDraft) -> PaletteRecord {
+    func createPalette(from draft: AssociationPaletteDraft, source: String = "association") -> PaletteRecord {
         let palette = createPalette(named: draft.name)
+        addColors(from: draft, toPaletteID: palette.id, source: source)
+        return self.palette(id: palette.id) ?? palette
+    }
+
+    func addColors(
+        from draft: AssociationPaletteDraft,
+        toPaletteID: UUID,
+        source: String = "image"
+    ) {
         for color in draft.colors {
             addSwatch(
                 red: color.red,
@@ -191,13 +200,12 @@ final class LibraryStore {
                 blue: color.blue,
                 alpha: 1,
                 hex: color.hex,
-                toPaletteID: palette.id,
+                toPaletteID: toPaletteID,
                 name: color.name,
                 notes: draft.association,
-                source: "association"
+                source: source
             )
         }
-        return self.palette(id: palette.id) ?? palette
     }
 
     func updateNotes(swatchID: UUID, notes: String) {

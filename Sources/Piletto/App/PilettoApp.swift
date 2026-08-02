@@ -43,10 +43,25 @@ struct PilettoApp: App {
                 }
                 .keyboardShortcut("c", modifiers: [.command, .shift])
 
+                Button(L10n.t("color_panel", language: language)) {
+                    appState.openColorPanel()
+                }
+                .keyboardShortcut("p", modifiers: [.command, .shift])
+
                 Button(L10n.t("association_title", language: language)) {
                     appState.showAssociationSheet = true
                 }
                 .keyboardShortcut("g", modifiers: [.command, .shift])
+
+                Button(L10n.t("image_palette_choose", language: language)) {
+                    appState.chooseImageForPalette()
+                }
+                .keyboardShortcut("i", modifiers: [.command, .shift])
+
+                Button(L10n.t("image_palette_paste", language: language)) {
+                    appState.pasteFromClipboard()
+                }
+                .keyboardShortcut("v", modifiers: [.command, .shift])
 
                 Divider()
 

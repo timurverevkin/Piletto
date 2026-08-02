@@ -60,10 +60,9 @@ for bundle in "$(dirname "$BIN")"/*.bundle; do
 done
 shopt -u nullglob
 
-# Ad-hoc sign so Gatekeeper/SMAppService behave better locally
-if command -v codesign >/dev/null 2>&1; then
-  codesign --force --deep --sign - "$APP_DIR" 2>/dev/null || true
-fi
+# Hardened Runtime + entitlements (same pattern as Melingo)
+chmod +x "$ROOT/Scripts/sign-app.sh"
+"$ROOT/Scripts/sign-app.sh" "$APP_DIR"
 
 echo "Built ${APP_DIR}"
 echo "  open ${APP_DIR}"
